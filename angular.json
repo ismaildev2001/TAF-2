@@ -3,14 +3,14 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "taf-product-catalogue": {
+    "maison-doree": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
       "architect": {
         "build": { "builder": "@angular/build:application", "options": { "browser": "src/main.ts", "index": "src/index.html", "tsConfig": "tsconfig.app.json", "styles": ["src/styles.css"] }, "configurations": { "production": { "budgets": [{ "type": "initial", "maximumWarning": "1MB", "maximumError": "2MB" }], "outputHashing": "all" }, "development": { "optimization": false, "extractLicenses": false, "sourceMap": true } }, "defaultConfiguration": "production" },
-        "serve": { "builder": "@angular/build:dev-server", "configurations": { "production": { "buildTarget": "taf-product-catalogue:build:production" }, "development": { "buildTarget": "taf-product-catalogue:build:development" } }, "defaultConfiguration": "development" },
+        "serve": { "builder": "@angular/build:dev-server", "configurations": { "production": { "buildTarget": "maison-doree:build:production" }, "development": { "buildTarget": "maison-doree:build:development" } }, "defaultConfiguration": "development" },
         "test": { "builder": "@angular/build:unit-test" }
       }
     }

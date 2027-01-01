@@ -1,0 +1,81 @@
+<header class="topbar">
+  <a class="wordmark" href="#top" aria-label="Maison Dorée, retour à l’accueil">Maison <em>Dorée</em></a>
+  <nav aria-label="Navigation principale"><a href="#recettes">Les recettes</a><a href="#maison">La maison</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2400&q=85" alt="Assiette raffinée sur une table dressée à la lueur des bougies">
+    <div class="hero-copy">
+      <p class="eyebrow">Carnet de la maison</p>
+      <h1>L’art de la <em>belle table</em></h1>
+      <p class="hero-text">Des recettes venues d’ailleurs, pour recevoir avec élégance.</p>
+      <a class="hero-cta" href="#recettes">Découvrir les recettes</a>
+    </div>
+  </section>
+
+  <section class="catalogue" id="recettes">
+    <div class="section-heading">
+      <p class="eyebrow">Les recettes</p>
+      <h2>Saveurs <em>du monde</em></h2>
+      @if (!loading() && !error()) {
+        <p class="result-note" aria-live="polite">{{ filteredMeals().length }} {{ filteredMeals().length > 1 ? 'recettes' : 'recette' }} à savourer</p>
+      }
+    </div>
+
+    <div class="controls">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.2"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <input #search type="search" placeholder="Rechercher un plat, un pays…" aria-label="Rechercher" [value]="query()" (input)="query.set(search.value)">
+      </label>
+      <div class="category-tabs" role="group" aria-label="Filtrer par catégorie">
+        <button [class.selected]="activeCategory() === 'all'" (click)="activeCategory.set('all')">Tout</button>
+        @for (name of categories(); track name) {
+          <button [class.selected]="activeCategory() === name" (click)="activeCategory.set(name)">{{ category(name) }}</button>
+        }
+      </div>
+    </div>
+
+    @if (loading()) {
+      <div class="loading" role="status"><span class="spinner"></span><p>Nous dressons la table…</p></div>
+    } @else if (error()) {
+      <div class="message" role="alert">
+        <h3>Les recettes demeurent inaccessibles</h3>
+        <p>Veuillez vérifier votre connexion, puis réessayer.</p>
+        <button class="retry" (click)="loadMeals()">Réessayer</button>
+      </div>
+    } @else if (filteredMeals().length === 0) {
+      <div class="message">
+        <h3>Aucune recette ne correspond</h3>
+        <p>Nous vous invitons à élargir votre recherche.</p>
+        <button class="retry" (click)="resetFilters()">Voir toutes les recettes</button>
+      </div>
+    } @else {
+      <div class="meal-grid">
+        @for (meal of filteredMeals(); track meal.idMeal) {
+          <article class="meal-card">
+            <div class="meal-image">
+              <img [src]="meal.strMealThumb" [alt]="meal.strMeal" loading="lazy">
+              <button class="favourite" [attr.aria-label]="'Ajouter aux favoris : ' + meal.strMeal" [attr.aria-pressed]="favourites().has(meal.idMeal)" (click)="toggleFavourite(meal.idMeal)">
+                {{ favourites().has(meal.idMeal) ? '♥' : '♡' }}
+              </button>
+            </div>
+            <div class="meal-info">
+              <p class="meal-category">{{ category(meal.strCategory) }}</p>
+              <h3>{{ meal.strMeal }}</h3>
+              <p class="meal-country">{{ country(meal) }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="end-note" id="maison">
+    <p class="eyebrow">La maison</p>
+    <p class="quote">« Recevoir, c’est offrir un instant d’exception. »</p>
+    <p>Merci de votre visite.</p>
+  </section>
+</main>
+
+<footer><a class="wordmark" href="#top">Maison <em>Dorée</em></a><span>L’art de la belle table</span></footer>
