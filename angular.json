@@ -14,5 +14,8 @@
         "test": { "builder": "@angular/build:unit-test" }
       }
     }
+  },
+  "cli": {
+    "analytics": "645c67cb-3b80-4d02-82ea-d395bb5fed57"
   }
 }
